@@ -1,0 +1,30 @@
+Harshith C
+Bengaluru, Karnataka, India | Voice AI and agent backend engineer
+
+SUMMARY
+Backend and voice engineer with 2.8 years in production Python. Builds agent systems that answer real
+calls, with tool calling, retrieval and evaluation around them.
+- Cut knowledge base turn latency from 2.13s to 0.87s by restructuring retrieval and prompt assembly.
+- Ran a multilingual tool-calling evaluation across six models on 212 turns built from 75 real call logs.
+- Cut infrastructure spend from over $300 a month to $42 by moving workloads off managed instances.
+- Load tested 200 concurrent calls at p95 1.5 seconds with zero errors against a mock model.
+
+SKILLS
+Python, FastAPI, LangChain, LangGraph, RAG, pgvector, Postgres, Redis, Docker, Kubernetes, AWS,
+CI/CD, pytest, WebRTC, LiveKit, Pipecat, SIP, PSTN, ASR, TTS, voice agents, LLM evaluation, guardrails,
+observability, microservices, REST APIs.
+
+EXPERIENCE
+Nouveau Labs, Voice AI Engineer, May 2026 to present
+- Own the voice stack behind a customer experience product: streaming speech in and out, turn detection,
+  transfer to human, DID routing.
+- Built the evaluation harness that scores tool calls across Hindi, Telugu, Tamil and Kannada.
+- Run the latency budget end to end and hold p95 under 1.2 seconds on live traffic.
+
+Randomwalk AI, AI Engineer, January 2024 to May 2026
+- Built the realtime voice concierge, including the booking flow and the handoff to a human agent.
+- Shipped document extraction and floor plan understanding for the same product.
+- Set up Postgres, Redis and container deployment on AWS.
+
+EDUCATION
+B.Tech, Computer Science, 2024
