@@ -63,7 +63,7 @@ The Python is the reference implementation and the one under test. The browser p
 python3 -m rejectme all
 ```
 
-That reads every posting in `fixtures/jds/`, scores it against `fixtures/resume.txt`, writes `docs/results.json` and renders `docs/index.html`. Python 3.9 or newer, standard library only, no install step.
+That reads every posting in `fixtures/jds/`, scores it against `fixtures/resume.txt`, writes `docs/results.json` and renders `docs/index.html`. Python 3.10 or newer, standard library only, no install step.
 
 One posting, human readable:
 
