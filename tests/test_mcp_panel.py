@@ -50,3 +50,26 @@ class TestNoKeyInRepo(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestJoin(unittest.TestCase):
+    def test_join_data_is_real_and_complete(self):
+        data = json.load(open(os.path.join(ROOT, "docs", "join.json"), encoding="utf-8"))
+        self.assertEqual(len(data["jobs"]), 8)
+        for j in data["jobs"]:
+            self.assertTrue(0 <= j["score"] <= 100, j["title"])
+            self.assertGreater(j["applied"], 0, j["title"])
+            self.assertEqual(j["opened"] + j["untouched"], j["applied"], j["title"])
+
+    def test_join_page_renders_and_has_no_key(self):
+        html = open(os.path.join(ROOT, "docs", "join.html"), encoding="utf-8").read()
+        self.assertIn("rejectme score", html)
+        self.assertNotIn('type="password"', html)
+        self.assertNotRegex(html, r'<script[^>]+src="http')
+
+    def test_join_page_is_reproducible(self):
+        import subprocess, sys
+        before = open(os.path.join(ROOT, "docs", "join.html"), encoding="utf-8").read()
+        subprocess.run([sys.executable, os.path.join(ROOT, "tools", "build_join.py")], cwd=ROOT, check=True, capture_output=True)
+        after = open(os.path.join(ROOT, "docs", "join.html"), encoding="utf-8").read()
+        self.assertEqual(before, after)

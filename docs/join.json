@@ -1,0 +1,191 @@
+{
+ "pulled_at": "2026-12-19T09:30:44Z",
+ "source": "hirist MCP (tool: get_job, for the eight postings with the most applicants)",
+ "resume": "fixtures/resume.txt",
+ "jobs": [
+  {
+   "id": 86857,
+   "title": "TypeScript/React.js (1-9 yrs)",
+   "company": "Selaverse Data",
+   "cities": null,
+   "skills": null,
+   "score": 46,
+   "band": "you would likely be filtered before a person reads it",
+   "top_reason": "The JD names typescript and the resume never does",
+   "top_severity": "major",
+   "findings": 6,
+   "band_lpa": [
+    6,
+    53
+   ],
+   "applied": 2376,
+   "opened": 2269,
+   "shortlisted": 0,
+   "rejected": 0,
+   "untouched": 107,
+   "opened_pct": 95.5,
+   "posted_on": null
+  },
+  {
+   "id": 13268,
+   "title": "Frontend Developer - React.js Framework (0-2 yrs)",
+   "company": "Kairopoint Networks",
+   "cities": null,
+   "skills": null,
+   "score": 79,
+   "band": "the screen is the risk, not the interview",
+   "top_reason": "The JD names Go and the resume never does",
+   "top_severity": "minor",
+   "findings": 4,
+   "band_lpa": [
+    7,
+    15
+   ],
+   "applied": 1945,
+   "opened": 36,
+   "shortlisted": 0,
+   "rejected": 0,
+   "untouched": 1909,
+   "opened_pct": 1.9,
+   "posted_on": null
+  },
+  {
+   "id": 64930,
+   "title": "Principal Data Scientist/Senior Data Scientist/Data Scientist - NLP/Machine Learning (0-7 yrs)",
+   "company": "Fernfield Global",
+   "cities": null,
+   "skills": null,
+   "score": 31,
+   "band": "this one is a long shot",
+   "top_reason": "The JD asks for 28+ years and the resume shows 2.8",
+   "top_severity": "blocker",
+   "findings": 7,
+   "band_lpa": [
+    10,
+    80
+   ],
+   "applied": 1805,
+   "opened": 0,
+   "shortlisted": 0,
+   "rejected": 0,
+   "untouched": 1805,
+   "opened_pct": 0.0,
+   "posted_on": null
+  },
+  {
+   "id": 87170,
+   "title": "SQL/Python (1-16 yrs)",
+   "company": "Selaverse Data",
+   "cities": null,
+   "skills": null,
+   "score": 78,
+   "band": "the screen is the risk, not the interview",
+   "top_reason": "The JD names PyTorch and the resume never does",
+   "top_severity": "minor",
+   "findings": 4,
+   "band_lpa": [
+    8,
+    84
+   ],
+   "applied": 1729,
+   "opened": 1649,
+   "shortlisted": 1,
+   "rejected": 0,
+   "untouched": 80,
+   "opened_pct": 95.4,
+   "posted_on": null
+  },
+  {
+   "id": 123984,
+   "title": "Software Developer - Python/Django/Flask (1-3 yrs)",
+   "company": "Magnatech Group",
+   "cities": null,
+   "skills": null,
+   "score": 46,
+   "band": "you would likely be filtered before a person reads it",
+   "top_reason": "The JD names Node.js and the resume never does",
+   "top_severity": "major",
+   "findings": 7,
+   "band_lpa": [
+    7,
+    10
+   ],
+   "applied": 1533,
+   "opened": 1498,
+   "shortlisted": 48,
+   "rejected": 1450,
+   "untouched": 35,
+   "opened_pct": 97.7,
+   "posted_on": null
+  },
+  {
+   "id": 122577,
+   "title": "Deep Learning (0-4 yrs)",
+   "company": "Paripath",
+   "cities": null,
+   "skills": null,
+   "score": 76,
+   "band": "the screen is the risk, not the interview",
+   "top_reason": "The JD names PyTorch and the resume never does",
+   "top_severity": "minor",
+   "findings": 4,
+   "band_lpa": [
+    13,
+    33
+   ],
+   "applied": 1422,
+   "opened": 23,
+   "shortlisted": 0,
+   "rejected": 6,
+   "untouched": 1399,
+   "opened_pct": 1.6,
+   "posted_on": null
+  },
+  {
+   "id": 122144,
+   "title": "Javascript (0-1 yrs)",
+   "company": "Nimbupulse Cloud",
+   "cities": null,
+   "skills": null,
+   "score": 88,
+   "band": "the screen is probably not your problem",
+   "top_reason": "The JD names javascript and the resume never does",
+   "top_severity": "major",
+   "findings": 1,
+   "band_lpa": [
+    3,
+    8
+   ],
+   "applied": 1379,
+   "opened": 426,
+   "shortlisted": 2,
+   "rejected": 2,
+   "untouched": 953,
+   "opened_pct": 30.9,
+   "posted_on": null
+  },
+  {
+   "id": 120864,
+   "title": "HTML/CSS/Javascript (0-6 yrs)",
+   "company": "Nimbupulse Cloud",
+   "cities": null,
+   "skills": null,
+   "score": 94,
+   "band": "the screen is probably not your problem",
+   "top_reason": "The JD names javascript and the resume never does",
+   "top_severity": "minor",
+   "findings": 1,
+   "band_lpa": [
+    4,
+    12
+   ],
+   "applied": 1367,
+   "opened": 621,
+   "shortlisted": 2,
+   "rejected": 0,
+   "untouched": 746,
+   "opened_pct": 45.4,
+   "posted_on": null
+  }
+ ]
+}

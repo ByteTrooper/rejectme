@@ -126,3 +126,10 @@ tests/         58 tests, no network
 ## License
 
 MIT. See `LICENSE`.
+
+## The screen and the funnel
+
+`docs/join.html` is the join that neither repo could do alone: rejectme's nine rules run over a real hirist
+posting's own description, then the funnel that posting actually produced. A 31 on the screen beside 1,805
+applications and none of them opened is a posting that collected resumes and never looked. Both numbers come
+from committed data, pulled once with `get_job` and `run_sql`. Rebuild it with `python3 tools/build_join.py`.
