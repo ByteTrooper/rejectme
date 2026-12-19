@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rejectme"
+version = "0.1.0"
+description = "The reasons you would be rejected, before you apply."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Harshith C"}]
+keywords = ["hiring", "resume", "job-search", "ats", "rules-engine"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+]
+
+[project.scripts]
+rejectme = "rejectme.cli:main"
+
+[tool.setuptools]
+packages = ["rejectme"]
+
+[tool.setuptools.package-data]
+rejectme = ["template.html"]
