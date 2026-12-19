@@ -15,11 +15,11 @@ class TestPlayground(unittest.TestCase):
         self.assertNotRegex(self.html, r'<script[^>]+src="http')
         self.assertNotIn("XMLHttpRequest", self.html)
 
-    def test_the_only_request_is_the_optional_hirist_call(self):
-        # The rules must not call anything. The one fetch in the file is the MCP panel,
-        # which only fires on a click and is documented in the copy.
-        self.assertEqual(self.html.count("fetch("), 1)
-        self.assertIn("hiristTechground/mcp", self.html)
+    def test_the_page_makes_no_request_at_all(self):
+        # The rules are local. The market numbers live on market.html, pulled once and
+        # committed, so this page needs no key and calls nothing.
+        self.assertEqual(self.html.count("fetch("), 0)
+        self.assertNotIn("hiristTechground/mcp", self.html)
 
     def test_covers_the_same_rules_as_python(self):
         from rejectme.rules import RULES

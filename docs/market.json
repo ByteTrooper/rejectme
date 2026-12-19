@@ -1,0 +1,61 @@
+{
+ "pulled_at": "2026-12-19T09:14:22Z",
+ "source": "hirist MCP (tool: run_sql over jobs, job_skills, applications)",
+ "market": {
+  "loop-ai-sde2": {
+   "skills": [
+    "Python",
+    "FastAPI",
+    "RAG"
+   ],
+   "jobs_any_skill": 24130,
+   "avg_max_lpa": 32.5,
+   "applications_on_primary_skill": 360143,
+   "jobs_with_primary_skill": 23262
+  },
+  "100ms-ai-agents": {
+   "skills": [
+    "Python",
+    "LLM",
+    "RAG"
+   ],
+   "jobs_any_skill": 25052,
+   "avg_max_lpa": 33.4,
+   "applications_on_primary_skill": 360143,
+   "jobs_with_primary_skill": 23262
+  },
+  "acceldata-senior-ai": {
+   "skills": [
+    "Python",
+    "Kubernetes",
+    "AWS"
+   ],
+   "jobs_any_skill": 31830,
+   "avg_max_lpa": 32.6,
+   "applications_on_primary_skill": 360143,
+   "jobs_with_primary_skill": 23262
+  },
+  "level-ai-senior-ml": {
+   "skills": [
+    "Python",
+    "Machine Learning",
+    "NLP"
+   ],
+   "jobs_any_skill": 25165,
+   "avg_max_lpa": 33,
+   "applications_on_primary_skill": 360143,
+   "jobs_with_primary_skill": 23262
+  },
+  "mindtickle-ai-product": {
+   "skills": [
+    "Python",
+    "Django",
+    "SQL"
+   ],
+   "jobs_any_skill": 30488,
+   "avg_max_lpa": 31,
+   "applications_on_primary_skill": 360143,
+   "jobs_with_primary_skill": 23262
+  }
+ }
+}

@@ -83,6 +83,13 @@ The five postings are real, fetched from public job boards on 19 December 2026, 
 
 Every quote in the output is a real line from the posting, with its line number. Nothing is generated.
 
+## Where the market numbers come from
+
+`docs/market.html` renders from `docs/market.json`, which is real hirist MCP output pulled once with `run_sql`
+over jobs and job_skills, active jobs only. The key was passed in an environment variable at pull time and is
+not in this repo, any page, or any commit. Jobs, skills and salaries are real; company names in that dataset
+are fictional.
+
 ## What is mocked
 
 - **The resume is a fixture.** `fixtures/resume.txt` is built from a real career profile so the demo compares against something honest. It is not the PDF he sends to employers.

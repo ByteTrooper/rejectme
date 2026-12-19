@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rejectme: market</title>
+<style>
+  :root { --bg:#0b0d10; --panel:#12161b; --panel-2:#161b22; --line:#232a33; --text:#e6edf3;
+          --muted:#8b96a5; --green:#3fb950; --amber:#d29922; --red:#f85149; --accent:#58a6ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:15px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  .wrap { max-width:1000px; margin:0 auto; padding:44px 22px 80px; }
+  .eyebrow { font:600 12px/1 ui-monospace,Menlo,monospace; letter-spacing:.16em;
+             text-transform:uppercase; color:var(--accent); }
+  h1 { font-size:32px; line-height:1.15; margin:14px 0 8px; letter-spacing:-.02em; }
+  h2 { font-size:18px; margin:36px 0 10px; }
+  p { margin:0 0 10px; }
+  a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+  .sub { color:var(--muted); max-width:740px; }
+  .prov { border:1px solid #1b3557; background:#0f1c2e; color:#a9c7e8; border-radius:10px;
+          padding:10px 14px; font:12px/1.6 ui-monospace,Menlo,monospace; margin-top:16px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin-top:18px; }
+  .cell { border:1px solid var(--line); background:var(--panel); border-radius:10px; padding:14px; }
+  .cell .n { font:700 24px/1 ui-monospace,Menlo,monospace; }
+  .cell .l { font:11px/1.5 ui-monospace,Menlo,monospace; color:#6f7b8a; margin-top:6px; }
+  .cell .n.good { color:var(--green); } .cell .n.mid { color:var(--amber); } .cell .n.bad { color:var(--red); }
+  table { width:100%; border-collapse:collapse; margin-top:12px; font-size:14px; }
+  th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font:600 11px/1.3 ui-monospace,Menlo,monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  .money { font:600 13px/1.4 ui-monospace,Menlo,monospace; }
+  .bar { height:20px; background:#1d242c; border-radius:6px; overflow:hidden; display:flex; margin-top:10px; }
+  .bar i { display:block; height:100%; }
+  .legend { display:flex; gap:14px; flex-wrap:wrap; font:11px/1.6 ui-monospace,Menlo,monospace; color:#8b96a5; margin-top:8px; }
+  .legend span::before { content:""; display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:6px; }
+  footer { margin-top:44px; padding-top:18px; border-top:1px solid var(--line);
+           font:12px/1.7 ui-monospace,Menlo,monospace; color:#6f7b8a; }
+  code { font:12px/1.5 ui-monospace,Menlo,monospace; background:#1a2028; padding:1px 5px; border-radius:4px; }
+  @media (max-width:720px){ h1{font-size:26px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">rejectme / market</div>
+
+  <h1>The market each posting sits in.</h1>
+  <p class="sub">The rules on the main page say why a posting would reject you. This page says how crowded it is: how many live roles exist for the same skills, and what the platform says those skills pay. A posting asking for Python, FastAPI and RAG competes with 24,130 other live roles for the same people.</p>
+  <div class="prov">Real hirist MCP data, pulled 2026-12-19T09:14:22Z with <code>run_sql</code> over jobs and job_skills, active jobs only. Committed as <code>docs/market.json</code>. No key on this page. Jobs, skills, salaries and application outcomes are real hirist data. Company, institute and person names are fictional in their dataset and are shown here as they came back.</div>
+  <table><thead><tr><th>posting</th><th>live roles sharing any of its skills</th><th>live roles for its primary skill</th><th>average top of band</th><th>skills queried</th></tr></thead><tbody><tr><td><b>Loop AI</b><br><span class='sub' style='font-size:12px'>Software Development Engineer 2</span></td><td class='money'>24,130</td><td class='money'>23,262</td><td class='money'>32.5 LPA</td><td class='sub' style='font-size:12px'>Python, FastAPI, RAG</td></tr><tr><td><b>100ms</b><br><span class='sub' style='font-size:12px'>AI Engineer, AI Agents (Healthcare)</span></td><td class='money'>25,052</td><td class='money'>23,262</td><td class='money'>33.4 LPA</td><td class='sub' style='font-size:12px'>Python, LLM, RAG</td></tr><tr><td><b>Acceldata</b><br><span class='sub' style='font-size:12px'>Senior AI Engineer, Backend (Agentic AI)</span></td><td class='money'>31,830</td><td class='money'>23,262</td><td class='money'>32.6 LPA</td><td class='sub' style='font-size:12px'>Python, Kubernetes, AWS</td></tr><tr><td><b>Level AI</b><br><span class='sub' style='font-size:12px'>Senior Machine Learning Engineer</span></td><td class='money'>25,165</td><td class='money'>23,262</td><td class='money'>33 LPA</td><td class='sub' style='font-size:12px'>Python, Machine Learning, NLP</td></tr><tr><td><b>Mindtickle</b><br><span class='sub' style='font-size:12px'>AI Product Engineer</span></td><td class='money'>30,488</td><td class='money'>23,262</td><td class='money'>31 LPA</td><td class='sub' style='font-size:12px'>Python, Django, SQL</td></tr></tbody></table>
+  <p class="sub" style="margin-top:12px">Two numbers, two uses. The first says how substitutable the role is: apply to one of twenty-four thousand, or find the one where your evidence is rare. The second says how deep the market for the single skill is.</p>
+
+  <footer>Built by <a href='https://github.com/ByteTrooper/rejectme'>rejectme</a>. Data: real hirist MCP output. <a href='index.html'>The postings</a> / <a href='playground.html'>Paste a posting</a> / <a href='https://bytetrooper.github.io/builds/'>All builds</a>.</footer>
+</div>
+</body>
+</html>
