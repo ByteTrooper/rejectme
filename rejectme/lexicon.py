@@ -128,3 +128,24 @@ def find_skills(text):
 def find_domains(text):
     low = " " + text.lower() + " "
     return [d for d, words in DOMAINS.items() if any(w in low for w in words)]
+
+# How a skill is written when a person reads it. The rules match on the canonical
+# key; this is only for the sentence in front of them.
+LABELS = {
+    "gcp": "GCP", "aws": "AWS", "ci/cd": "CI/CD", "rag": "RAG", "llm": "LLMs",
+    "nlp": "NLP", "asr": "ASR", "tts": "TTS", "webrtc": "WebRTC", "fastapi": "FastAPI",
+    "postgres": "Postgres", "mongodb": "MongoDB", "mysql": "MySQL", "graphql": "GraphQL",
+    "langchain": "LangChain", "langgraph": "LangGraph", "pytorch": "PyTorch",
+    "tensorflow": "TensorFlow", "mlops": "MLOps", "dbt": "dbt", "snowflake": "Snowflake",
+    "hugging face": "Hugging Face", "rest api": "REST APIs", "microservices": "microservices",
+    "vector database": "vector databases", "prompt engineering": "prompt engineering",
+    "fine-tuning": "fine-tuning", "voice agents": "voice agents", "data pipelines": "data pipelines",
+    "product sense": "product sense", "go": "Go", "node": "Node.js", "redis": "Redis",
+    "docker": "Docker", "kubernetes": "Kubernetes", "kafka": "Kafka", "airflow": "Airflow",
+    "spark": "Spark", "evals": "evaluations", "guardrails": "guardrails",
+    "observability": "observability", "telephony": "telephony", "python": "Python",
+}
+
+
+def label(skill):
+    return LABELS.get(skill, skill)

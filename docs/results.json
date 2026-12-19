@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19 08:32 UTC",
+ "generated_at": "2026-12-19 08:33 UTC",
  "resume": {
   "path": "fixtures/resume.txt",
   "years": 2.8
@@ -43,14 +43,14 @@
    "findings": [
     {
      "rule": "required_skill_missing",
-     "title": "The JD names gcp and the resume never does",
+     "title": "The JD names GCP and the resume never does",
      "severity": "minor",
      "penalty": 6,
      "why": "The posting lists it among requirements. A keyword screen drops the application before a person reads it.",
-     "fix": "Name gcp only if you have used it. One line in a role, with what it did, beats a skills-list entry. If you have not used it, that is the honest answer and this posting is the wrong one.",
+     "fix": "Name GCP only if you have used it. One line in a role, with what it did, beats a skills-list entry. If you have not used it, that is the honest answer and this posting is the wrong one.",
      "jd_quote": "Own the cloud data stack: Build and run services on GCP with data based transformations, and own the infrastructure and deployment paths for what you ship.",
      "jd_line": 22,
-     "resume_evidence": "Resume mentions 25 of the JD's skills; gcp is not one."
+     "resume_evidence": "Resume mentions 25 of the JD's skills; GCP is not one."
     },
     {
      "rule": "required_skill_missing",
@@ -257,7 +257,7 @@
      "penalty": 4,
      "why": "These are listed as nice to have, so they do not filter you out on their own. They do decide between two otherwise equal candidates.",
      "fix": "Add the ones you have. Leave the rest: padding a resume with unheld skills is the failure this tool exists to catch.",
-     "jd_quote": "2 preferred skills: kafka, spark",
+     "jd_quote": "2 preferred skills: Kafka, Spark",
      "jd_line": 0,
      "resume_evidence": "None of them appear in the resume."
     }
@@ -342,36 +342,36 @@
     },
     {
      "rule": "required_skill_missing",
-     "title": "The JD names pytorch and the resume never does",
+     "title": "The JD names PyTorch and the resume never does",
      "severity": "minor",
      "penalty": 6,
      "why": "The posting lists it among requirements. A keyword screen drops the application before a person reads it.",
-     "fix": "Name pytorch only if you have used it. One line in a role, with what it did, beats a skills-list entry. If you have not used it, that is the honest answer and this posting is the wrong one.",
+     "fix": "Name PyTorch only if you have used it. One line in a role, with what it did, beats a skills-list entry. If you have not used it, that is the honest answer and this posting is the wrong one.",
      "jd_quote": "Experience with PyTorch, Hugging Face Transformers, and other similar ML libraries.",
      "jd_line": 38,
-     "resume_evidence": "Resume mentions 25 of the JD's skills; pytorch is not one."
+     "resume_evidence": "Resume mentions 25 of the JD's skills; PyTorch is not one."
     },
     {
      "rule": "required_skill_missing",
-     "title": "The JD names hugging face and the resume never does",
+     "title": "The JD names Hugging Face and the resume never does",
      "severity": "minor",
      "penalty": 6,
      "why": "The posting lists it among requirements. A keyword screen drops the application before a person reads it.",
-     "fix": "Name hugging face only if you have used it. One line in a role, with what it did, beats a skills-list entry. If you have not used it, that is the honest answer and this posting is the wrong one.",
+     "fix": "Name Hugging Face only if you have used it. One line in a role, with what it did, beats a skills-list entry. If you have not used it, that is the honest answer and this posting is the wrong one.",
      "jd_quote": "Experience with PyTorch, Hugging Face Transformers, and other similar ML libraries.",
      "jd_line": 38,
-     "resume_evidence": "Resume mentions 25 of the JD's skills; hugging face is not one."
+     "resume_evidence": "Resume mentions 25 of the JD's skills; Hugging Face is not one."
     },
     {
      "rule": "required_skill_missing",
-     "title": "The JD names nlp and the resume never does",
+     "title": "The JD names NLP and the resume never does",
      "severity": "minor",
      "penalty": 6,
      "why": "The posting lists it among requirements. A keyword screen drops the application before a person reads it.",
-     "fix": "Name nlp only if you have used it. One line in a role, with what it did, beats a skills-list entry. If you have not used it, that is the honest answer and this posting is the wrong one.",
+     "fix": "Name NLP only if you have used it. One line in a role, with what it did, beats a skills-list entry. If you have not used it, that is the honest answer and this posting is the wrong one.",
      "jd_quote": "Build production-ready AI/NLP pipelines with monitoring, evaluation benchmarks, and continual improvement loops.",
      "jd_line": 26,
-     "resume_evidence": "Resume mentions 25 of the JD's skills; nlp is not one."
+     "resume_evidence": "Resume mentions 25 of the JD's skills; NLP is not one."
     },
     {
      "rule": "title_mismatch",
@@ -487,14 +487,14 @@
     },
     {
      "rule": "required_skill_missing",
-     "title": "The JD names snowflake and the resume never does",
+     "title": "The JD names Snowflake and the resume never does",
      "severity": "major",
      "penalty": 12,
      "why": "The posting words it as a requirement, which is the version that gets enforced.",
-     "fix": "Name snowflake only if you have used it. One line in a role, with what it did, beats a skills-list entry. If you have not used it, that is the honest answer and this posting is the wrong one.",
+     "fix": "Name Snowflake only if you have used it. One line in a role, with what it did, beats a skills-list entry. If you have not used it, that is the honest answer and this posting is the wrong one.",
      "jd_quote": "Data Proficiency: Strong SQL skills and familiarity with cloud data warehouses (Snowflake/BigQuery).",
      "jd_line": 46,
-     "resume_evidence": "Resume mentions 25 of the JD's skills; snowflake is not one."
+     "resume_evidence": "Resume mentions 25 of the JD's skills; Snowflake is not one."
     },
     {
      "rule": "seniority_gap",
@@ -536,7 +536,7 @@
      "penalty": 4,
      "why": "These are listed as nice to have, so they do not filter you out on their own. They do decide between two otherwise equal candidates.",
      "fix": "Add the ones you have. Leave the rest: padding a resume with unheld skills is the failure this tool exists to catch.",
-     "jd_quote": "1 preferred skills: airflow",
+     "jd_quote": "1 preferred skills: Airflow",
      "jd_line": 0,
      "resume_evidence": "None of them appear in the resume."
     }

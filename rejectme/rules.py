@@ -7,6 +7,7 @@ major is a reason a filter or a fast reader would, a minor is friction.
 
 from dataclasses import dataclass, field, asdict
 
+from .lexicon import label
 from .text import find_quote
 
 SEVERITY_ORDER = {"blocker": 0, "major": 1, "minor": 2}
@@ -73,17 +74,17 @@ def missing_required_skills(jd, resume, jd_text):
         must = quote and any(w in quote.lower() for w in ("must", "required", "strong", "solid", "proficien"))
         out.append(Finding(
             rule="required_skill_missing",
-            title=f"The JD names {skill} and the resume never does",
+            title=f"The JD names {label(skill)} and the resume never does",
             severity="major" if must else "minor",
             penalty=12 if must else 6,
             why=("The posting lists it among requirements. A keyword screen drops the application before "
                  "a person reads it." if not must else
                  "The posting words it as a requirement, which is the version that gets enforced."),
-            fix=f"Name {skill} only if you have used it. One line in a role, with what it did, beats a "
+            fix=f"Name {label(skill)} only if you have used it. One line in a role, with what it did, beats a "
                 "skills-list entry. If you have not used it, that is the honest answer and this posting "
                 "is the wrong one.",
             jd_quote=quote or "", jd_line=line,
-            resume_evidence=f"Resume mentions {len(resume['skills'])} of the JD's skills; {skill} is not one.",
+            resume_evidence=f"Resume mentions {len(resume['skills'])} of the JD's skills; {label(skill)} is not one.",
         ))
     return out
 
@@ -104,7 +105,7 @@ def missing_nice_skills(jd, resume, jd_text):
             "between two otherwise equal candidates.",
         fix="Add the ones you have. Leave the rest: padding a resume with unheld skills is the failure this "
             "tool exists to catch.",
-        jd_quote=f"{len(missing)} preferred skills: " + ", ".join(missing[:6]),
+        jd_quote=f"{len(missing)} preferred skills: " + ", ".join(label(s) for s in missing[:6]),
         resume_evidence="None of them appear in the resume.",
     )
 
