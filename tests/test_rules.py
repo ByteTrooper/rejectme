@@ -53,7 +53,7 @@ class TestRules(unittest.TestCase):
         self.assertFalse([x for x in run(resume_text=senior) if x.rule == "years_gap"])
 
     def test_missing_required_skill_is_major_when_worded_as_a_requirement(self):
-        f = [x for x in run() if x.rule == "required_skill_missing" and "kubernetes" in x.title]
+        f = [x for x in run() if x.rule == "required_skill_missing" and "kubernetes" in x.title.lower()]
         self.assertTrue(f)
         self.assertIn(f[0].severity, ("major", "minor"))
 

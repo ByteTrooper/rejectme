@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rejectme: paste a posting</title>
+<style>
+  :root { --bg:#0b0d10; --panel:#12161b; --panel-2:#161b22; --line:#232a33; --text:#e6edf3;
+          --muted:#8b96a5; --green:#3fb950; --amber:#d29922; --red:#f85149; --accent:#58a6ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:15px/1.55 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  .wrap { max-width:1040px; margin:0 auto; padding:40px 22px 80px; }
+  .eyebrow { font:600 12px/1 ui-monospace,Menlo,monospace; letter-spacing:.16em;
+             text-transform:uppercase; color:var(--accent); }
+  h1 { font-size:32px; line-height:1.15; margin:14px 0 8px; letter-spacing:-.02em; }
+  h2 { font-size:17px; margin:30px 0 10px; }
+  p { margin:0 0 10px; }
+  a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+  .sub { color:var(--muted); max-width:720px; }
+  .inputs { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:18px; }
+  label { font:600 11px/1.4 ui-monospace,Menlo,monospace; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+  textarea { width:100%; height:260px; margin-top:6px; background:var(--panel); color:var(--text);
+             border:1px solid var(--line); border-radius:10px; padding:12px; font:12px/1.6 ui-monospace,Menlo,monospace;
+             resize:vertical; }
+  textarea:focus { outline:none; border-color:#3d4a5a; }
+  .bar { display:flex; gap:10px; align-items:center; margin-top:12px; flex-wrap:wrap; }
+  button { border:1px solid #2f6fb3; background:#12314f; color:#dceaf8; padding:9px 16px; border-radius:8px;
+           font:600 13px/1 inherit; cursor:pointer; }
+  button.ghost { border-color:var(--line); background:var(--panel); color:var(--muted); }
+  .score { display:flex; gap:18px; align-items:baseline; margin-top:22px; flex-wrap:wrap; }
+  .score .big { font:700 46px/1 ui-monospace,Menlo,monospace; }
+  .score .band { color:var(--muted); font-size:14px; }
+  .kv { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:14px; }
+  .kv div { border:1px solid var(--line); border-radius:8px; padding:9px 11px; background:var(--panel-2); }
+  .kv .k { font:11px/1.4 ui-monospace,Menlo,monospace; color:#6f7b8a; }
+  .kv .v { font:600 15px/1.3 ui-monospace,Menlo,monospace; margin-top:3px; }
+  .reason { border:1px solid var(--line); border-left-width:3px; border-radius:10px; background:var(--panel);
+            padding:14px 16px; margin-bottom:10px; }
+  .reason.blocker { border-left-color:var(--red); } .reason.major { border-left-color:var(--amber); }
+  .reason.minor { border-left-color:#3d4a5a; }
+  .top { display:flex; gap:10px; align-items:center; margin-bottom:6px; flex-wrap:wrap; }
+  .pill { font:600 10px/1 ui-monospace,Menlo,monospace; letter-spacing:.1em; text-transform:uppercase;
+          padding:4px 7px; border-radius:5px; border:1px solid; }
+  .pill.blocker { color:var(--red); border-color:#52201d; background:#2a1210; }
+  .pill.major { color:var(--amber); border-color:#4a3a12; background:#241d0c; }
+  .pill.minor { color:#93a0b0; border-color:#2b3441; background:#161b22; }
+  .pen { font:11px/1 ui-monospace,Menlo,monospace; color:var(--muted); }
+  .ti { font-weight:600; } .why { color:var(--muted); font-size:14px; margin-top:4px; }
+  .quote { margin:12px 0 0; padding:10px 12px; border-left:2px solid #2b3441; background:#0e1217;
+           font:12px/1.6 ui-monospace,Menlo,monospace; color:#a7b3c2; }
+  .quote .ln { color:#5a6675; }
+  .fix { margin-top:10px; font-size:13px; color:#b9c5d3; } .fix b { color:#e6edf3; }
+  code { font:12px/1.5 ui-monospace,Menlo,monospace; background:#1a2028; padding:1px 5px; border-radius:4px; }
+  footer { margin-top:40px; padding-top:18px; border-top:1px solid var(--line);
+           font:12px/1.7 ui-monospace,Menlo,monospace; color:#6f7b8a; }
+  @media (max-width:760px){ .inputs{grid-template-columns:1fr} .kv{grid-template-columns:repeat(2,1fr)} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">rejectme / playground</div>
+  <h1>Paste a posting, get the reasons.</h1>
+  <p class="sub">The same nine rules as the CLI, running in this page with no server and no API key. Paste a posting on the left, your resume on the right, and the reasons appear ranked with the line that causes each one.</p>
+
+  <div class="inputs">
+    <div>
+      <label for="jd">job description</label>
+      <textarea id="jd" spellcheck="false" placeholder="Paste the posting here. Requirements, nice-to-haves, the lot."></textarea>
+    </div>
+    <div>
+      <label for="resume">resume</label>
+      <textarea id="resume" spellcheck="false" placeholder="Paste your resume as plain text."></textarea>
+    </div>
+  </div>
+  <div class="bar">
+    <button id="run">Analyze</button>
+    <button id="example" class="ghost">Load the example</button>
+    <span class="sub" style="font-size:12px">Nothing leaves the page. There is no request in this file.</span>
+  </div>
+
+  <div id="out"></div>
+
+  <footer>
+    <a href="index.html">Back to the five postings</a> &nbsp;/&nbsp;
+    <a href="https://github.com/ByteTrooper/rejectme">source</a>
+    <br>This page is a port of the Python rules in <code>rejectme/rules.py</code>, which is the reference implementation and the one under test. The port covers the same nine rules and the same lexicon subset; if the two ever disagree, the Python is right.
+  </footer>
+</div>
+<script>
+const SKILLS = {
+  "python": ["python"], "java": ["java "], "go": ["golang"], "typescript": ["typescript"],
+  "javascript": ["javascript"], "node": ["node.js", "nodejs"], "react": ["react"],
+  "fastapi": ["fastapi"], "django": ["django"], "flask": ["flask"],
+  "rest api": ["rest api", "restful"], "graphql": ["graphql"], "microservices": ["microservice"],
+  "postgres": ["postgres"], "mysql": ["mysql"], "redis": ["redis"], "mongodb": ["mongodb", "mongo"],
+  "kafka": ["kafka"], "docker": ["docker"], "kubernetes": ["kubernetes", "k8s"],
+  "terraform": ["terraform"], "aws": ["aws", "amazon web services"], "gcp": ["gcp", "google cloud"],
+  "azure": ["azure"], "ci/cd": ["ci/cd", "cicd", "github actions"], "pytest": ["pytest", "unit test"],
+  "langchain": ["langchain"], "langgraph": ["langgraph"], "rag": ["rag", "retrieval augmented"],
+  "vector database": ["pgvector", "pinecone", "qdrant", "weaviate", "faiss", "vector database"],
+  "llm": ["llm", "large language model", "openai", "gpt-4", "claude", "gemini"],
+  "fine-tuning": ["fine-tun", "finetun"], "prompt engineering": ["prompt engineering", "prompt design", "prompting"],
+  "evals": ["eval", "evaluation", "ragas", "llm-as-judge"], "guardrails": ["guardrail"],
+  "observability": ["observability", "tracing", "langfuse"], "asr": ["asr", "speech to text", "deepgram", "whisper"],
+  "tts": ["tts", "text to speech", "elevenlabs"], "voice agents": ["voice agent", "voice bot", "voice ai"],
+  "telephony": ["sip", "pstn", "twilio", "exotel", "telephony"], "webrtc": ["webrtc", "livekit", "pipecat"],
+  "pytorch": ["pytorch", "torch"], "tensorflow": ["tensorflow"],
+  "hugging face": ["hugging face", "transformers"], "nlp": ["nlp", "natural language processing"],
+  "mlops": ["mlops", "model serving", "vllm"], "airflow": ["airflow"], "spark": ["spark", "pyspark"],
+  "data pipelines": ["data pipeline", "etl", "ingestion"], "product sense": ["product sense", "0 to 1"]
+};
+const LABELS = {"gcp":"GCP","aws":"AWS","ci/cd":"CI/CD","rag":"RAG","llm":"LLMs","nlp":"NLP","asr":"ASR",
+  "tts":"TTS","webrtc":"WebRTC","fastapi":"FastAPI","postgres":"Postgres","mongodb":"MongoDB","mysql":"MySQL",
+  "graphql":"GraphQL","langchain":"LangChain","langgraph":"LangGraph","pytorch":"PyTorch","snowflake":"Snowflake",
+  "hugging face":"Hugging Face","rest api":"REST APIs","vector database":"vector databases","go":"Go",
+  "node":"Node.js","evals":"evaluations","prompt engineering":"prompt engineering","fine-tuning":"fine-tuning"};
+const label = s => LABELS[s] || s;
+const DOMAINS = {"healthcare":["healthcare","clinical","patient","medical"],"fintech":["fintech","banking","payments","lending"],
+  "ecommerce":["ecommerce","marketplace","retail"],"telecom":["telecom","contact centre","contact center","call center"],
+  "insurance":["insurance","claims"],"edtech":["edtech","education"],"security":["security","threat","compliance"]};
+const CITIES = {"bengaluru":["bengaluru","bangalore"],"gurugram":["gurugram","gurgaon"],"mumbai":["mumbai","bombay"],
+  "delhi":["delhi","new delhi","ncr"],"hyderabad":["hyderabad"],"pune":["pune"],"noida":["noida"],
+  "chennai":["chennai"],"kolkata":["kolkata"]};
+const DEGREE = ["bachelor","b.tech","b.e.","btech","master","m.tech","mba","phd","degree in","graduate in","bs in","ms in"];
+const SENIOR = [["principal",4],["staff",3],["lead",3],["senior",2],["sr.",2],["sr ",2],["junior",0],["associate",0]];
+
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const strip = l => l.replace(/^\s*(?:[-*•·●]|\d+[.)])\s+/, '').trim();
+const findSkills = t => { const low = ' ' + t.toLowerCase() + ' '; return Object.keys(SKILLS).filter(k => SKILLS[k].some(a => low.includes(a))); };
+const findDomains = t => { const low = ' ' + t.toLowerCase() + ' '; return Object.keys(DOMAINS).filter(d => DOMAINS[d].some(w => low.includes(w))); };
+const findCities = t => { const low = ' ' + t.toLowerCase() + ' '; return Object.keys(CITIES).filter(c => CITIES[c].some(a => low.includes(a))); };
+
+function years(text) {
+  const found = [];
+  const re = /(\d{1,2}(?:\.\d)?)\s*(?:\+|plus)?\s*(?:[-–—]|to)?\s*(\d{1,2}(?:\.\d)?)?\s*\+?\s*years?/g;
+  for (const line of text.toLowerCase().split('\n')) {
+    if (["₹","$","€","£","lpa","per annum","salary","ctc","a year"].some(m => line.includes(m))) continue;
+    let m; while ((m = re.exec(line)) !== null) {
+      const a = parseFloat(m[1]); const b = m[2] ? parseFloat(m[2]) : a;
+      found.push(Math.min(a, b));
+    }
+  }
+  return found.length ? Math.max(...found) : null;
+}
+
+function parseJd(text, title) {
+  const lines = text.split('\n');
+  const reqHead = /(requir|qualif|must have|what you|skills|you have|you'll need|experience|responsibilit)/i;
+  const niceHead = /(nice to have|bonus|preferred|good to have|plus if)/i;
+  let inReq = false, inNice = false;
+  const req = [], nice = [];
+  for (const raw of lines) {
+    if (!raw.trim()) continue;
+    const isHeading = strip(raw).length < 90 && (/:$/.test(strip(raw)) || strip(raw).split(/\s+/).length <= 6);
+    if (isHeading) {
+      if (niceHead.test(raw)) { inNice = true; inReq = false; continue; }
+      if (reqHead.test(raw)) { inReq = true; inNice = false; continue; }
+    }
+    const isBullet = /^\s*(?:[-*•·●]|\d+[.)])\s+/.test(raw);
+    if (inNice) nice.push(strip(raw));
+    else if (inReq || isBullet) req.push(strip(raw));
+  }
+  if (!req.length) lines.forEach(l => l.trim() && req.push(l.trim()));
+  const body = req.join('\n'), niceBody = nice.join('\n');
+  const low = text.toLowerCase();
+  const negated = ["not required","not mandatory","no degree","degree is not","doesn't require","does not require"].some(n => low.includes(n));
+  const hasDegreeWord = DEGREE.some(d => low.includes(d));
+  const t = (title || '').toLowerCase();
+  let level = 0, word = '';
+  for (const [w, lv] of SENIOR) { if (lv > 0 && new RegExp('\\b' + w.replace('.', '\\.') ).test(' ' + t + ' ')) { if (lv > level) { level = lv; word = w; } } }
+  if (!level) { const y = years(text); if (y && y >= 8) { level = 3; word = 'staff'; } else if (y && y >= 5) { level = 2; word = 'senior'; } }
+  return {
+    title: title || (lines.find(l => l.trim()) || '').trim().slice(0, 120),
+    req, nice, body,
+    skillsReq: findSkills(body), skillsNice: findSkills(niceBody).filter(s => !findSkills(body).includes(s)),
+    years: years(text), seniority: level, seniorityWord: word,
+    degreeRequired: hasDegreeWord && !negated,
+    onSite: ["on-site","onsite","in office","in-office","hybrid","work from office"].some(w => low.includes(w)),
+    remote: low.includes('remote'),
+    cities: findCities(text), domains: findDomains(text)
+  };
+}
+
+function parseResume(text) {
+  const lines = text.split('\n');
+  const bullets = lines.filter(l => /^\s*(?:[-*•·●]|\d+[.)])\s+/.test(l)).map(strip);
+  const low = text.toLowerCase();
+  let level = 0;
+  for (const [w, lv] of SENIOR) { if (new RegExp('\\b' + w.replace('.', '\\.')).test(' ' + low + ' ') && lv > level) level = lv; }
+  return {
+    years: years(text), skills: findSkills(text), domains: findDomains(text), seniority: level,
+    degree: DEGREE.some(d => low.includes(d)) || /\b(b\.?tech|b\.?e\.?|bachelor|b\.?sc|m\.?tech|master)\b/.test(low),
+    cities: findCities(text), bullets: bullets.length,
+    quantified: bullets.filter(b => /\d/.test(b)).length
+  };
+}
+
+function quoteLine(text, words) {
+  if (!words || !words.length) return [0, ''];
+  const lines = text.split('\n');
+  for (let i = 0; i < lines.length; i++) {
+    const low = lines[i].toLowerCase();
+    if (words.some(w => low.includes(w.toLowerCase()))) {
+      let q = strip(lines[i]).replace(/\s+/g, ' ');
+      if (q.length > 180) q = q.slice(0, 180).replace(/\s\S*$/, '') + '...';
+      return [i + 1, q];
+    }
+  }
+  return [0, ''];
+}
+
+function analyze(jdText, resumeText) {
+  const jd = parseJd(jdText, '');
+  const r = parseResume(resumeText);
+  const out = [];
+  const add = (o) => out.push(o);
+
+  if (jd.years != null) {
+    const [ln, q] = quoteLine(jdText, ['year']);
+    if (r.years == null) {
+      add({rule:'years_not_stated', severity:'major', penalty:10,
+        title:'The JD asks for years and the resume never totals them',
+        why:`The posting asks for ${jd.years}+ years. The resume has dated roles but no total, so a reader has to do arithmetic, and a filter will not.`,
+        fix:`Add one line near the top: ${jd.years} years or your real total, in the same words the JD uses.`, q, ln});
+    } else if (jd.years - r.years >= 1) {
+      const gap = jd.years - r.years;
+      add({rule:'years_gap', severity: gap >= 3 ? 'blocker' : 'major', penalty: gap >= 3 ? 30 : 15,
+        title:`The JD asks for ${jd.years}+ years and the resume shows ${r.years}`,
+        why:`A gap of ${gap} year${gap === 1 ? '' : 's'} is the first thing a screen checks and the cheapest reason to stop reading.`,
+        fix:`Nothing in the wording fixes a ${gap} year gap. Either apply only to postings that ask for ${r.years} years or fewer, or lead with the work that predates the counter.`, q, ln});
+    }
+  }
+
+  const missing = jd.skillsReq.filter(s => !r.skills.includes(s)).slice(0, 6);
+  for (const s of missing) {
+    const [ln, q] = quoteLine(jdText, [s].concat(SKILLS[s] || []));
+    const must = q && /(must|required|strong|solid|proficien)/i.test(q);
+    add({rule:'required_skill_missing', severity: must ? 'major' : 'minor', penalty: must ? 12 : 6,
+      title:`The JD names ${label(s)} and the resume never does`,
+      why: must ? 'The posting words it as a requirement, which is the version that gets enforced.'
+               : 'The posting lists it among requirements. A keyword screen drops the application before a person reads it.',
+      fix:`Name ${label(s)} only if you have used it. One line in a role, with what it did, beats a skills-list entry.`,
+      q, ln});
+  }
+
+  const niceMissing = jd.skillsNice.filter(s => !r.skills.includes(s));
+  if (niceMissing.length) {
+    add({rule:'nice_skill_missing', severity:'minor', penalty:4,
+      title:'Preferred skills the resume does not mention',
+      why:'These are listed as nice to have, so they do not filter you out on their own. They do decide between two otherwise equal candidates.',
+      fix:'Add the ones you have. Leave the rest: padding a resume with unheld skills is the failure this tool exists to catch.',
+      q:`${niceMissing.length} preferred skills: ${niceMissing.slice(0,6).map(label).join(', ')}`, ln:0});
+  }
+
+  if (jd.seniority >= 2 && r.seniority < jd.seniority - 1) {
+    const [ln, q] = quoteLine(jdText, [jd.seniorityWord || 'senior']);
+    add({rule:'seniority_gap', severity:'major', penalty:12,
+      title:`The posting is ${jd.seniorityWord || 'senior'} and the resume titles are not`,
+      why:'Title level is the fastest filter there is. If the resume says Engineer and the posting says Senior, the reader has to decide you are underlevelled before they read a bullet.',
+      fix:'Either target the non-senior version of the role, or make scope visible in the first line: systems owned, people unblocked, decisions made. Do not retitle yourself.',
+      q, ln});
+  }
+
+  if (jd.degreeRequired && !r.degree) {
+    const [ln, q] = quoteLine(jdText, ['degree','bachelor','b.tech','master']);
+    add({rule:'education_gate', severity:'blocker', penalty:20,
+      title:'The JD gates on a degree and the resume does not state one',
+      why:'Degree requirements are mechanical at the application stage. If the resume does not answer it, the form answers for you.',
+      fix:'State the qualification plainly in the education line, or apply where the posting says the degree is not required.', q, ln});
+  }
+
+  if (!(jd.remote && !jd.onSite) && (jd.onSite || jd.cities.length) && !jd.cities.some(c => r.cities.includes(c))) {
+    const [ln, q] = quoteLine(jdText, ['on-site','onsite','hybrid','office','location']);
+    add({rule:'location_friction', severity:'minor', penalty:6,
+      title:`The posting wants presence in ${jd.cities.slice(0,2).join(', ') || 'the posted location'} and the resume does not say you are there`,
+      why:'It is not disqualifying, but it is a question the reader has to ask, and unanswered questions are how applications die quietly.',
+      fix:'Put the city on the resume header if you are there or willing to move, and say which. One word removes the question.', q, ln});
+  }
+
+  const domainMissing = jd.domains.filter(d => !r.domains.includes(d));
+  if (domainMissing.length) {
+    add({rule:'domain_gap', severity:'minor', penalty:4,
+      title:`The JD is in ${domainMissing.slice(0,2).join(' and ')} and the resume never mentions it`,
+      why:'Domain language is how a reader decides you will need teaching. It is usually the cheapest gap to close, and the most often left open.',
+      fix:"Name the closest domain you have worked in, in the JD's own vocabulary, in the first two lines of the summary.", q:'', ln:0});
+  }
+
+  if (r.bullets >= 4 && (r.quantified / r.bullets) < 0.3) {
+    add({rule:'unquantified_resume', severity:'minor', penalty:5,
+      title:'Most bullets carry no number',
+      why:`${r.quantified} of ${r.bullets} bullets contain a figure. Without one, a reader cannot tell a large project from a small one, so they assume small.`,
+      fix:'Add a number to the three bullets that matter most: latency, scale, cost, or count. One number per bullet is enough.', q:'', ln:0});
+  }
+
+  const fam = ['machine learning','data','frontend','backend','devops','product']
+    .find(f => jd.title.toLowerCase().includes(f));
+  if (fam) {
+    const seen = (jd.title + ' ' + r.skills.join(' ')).toLowerCase();
+    if (!seen.includes(fam)) {
+      add({rule:'title_mismatch', severity:'minor', penalty:5,
+        title:`The posting is a ${fam} role and the resume does not claim that family`,
+        why:'Readers match on the family in the title before anything else.',
+        fix:"Use the family's word once, where it is true, in the summary line.", q:jd.title, ln:0});
+    }
+  }
+
+  out.sort((a, b) => b.penalty - a.penalty || a.rule.localeCompare(b.rule));
+  const score = Math.max(0, 100 - out.reduce((s, f) => s + f.penalty, 0));
+  const band = score >= 80 ? 'the screen is probably not your problem'
+    : score >= 60 ? 'the screen is the risk, not the interview'
+    : score >= 40 ? 'you would likely be filtered before a person reads it' : 'this one is a long shot';
+  return {score, band, findings: out, yearsAsked: jd.years, yearsOnResume: r.years,
+          covered: jd.skillsReq.filter(s => r.skills.includes(s)).length, required: jd.skillsReq.length};
+}
+
+function render(res) {
+  const out = document.getElementById('out');
+  const coverage = res.required ? Math.round(1000 * res.covered / res.required) / 10 : 0;
+  const cls = res.score >= 80 ? 'ok' : res.score >= 60 ? 'mid' : 'bad';
+  out.innerHTML =
+    '<div class="score"><div class="big" style="color:var(--' + (res.score >= 80 ? 'green' : res.score >= 60 ? 'amber' : 'red') + ')">' + res.score + '<span style="font-size:16px;color:var(--muted)">/100</span></div>' +
+    '<div class="band">' + esc(res.band) + '</div></div>' +
+    '<div class="kv">' +
+      '<div><div class="k">years asked</div><div class="v">' + (res.yearsAsked == null ? 'not stated' : res.yearsAsked + '+') + '</div></div>' +
+      '<div><div class="k">years on resume</div><div class="v">' + (res.yearsOnResume == null ? 'not stated' : res.yearsOnResume) + '</div></div>' +
+      '<div><div class="k">skill coverage</div><div class="v">' + coverage + '%</div></div>' +
+      '<div><div class="k">reasons found</div><div class="v">' + res.findings.length + '</div></div>' +
+    '</div><h2>Why it would be rejected</h2>' +
+    (res.findings.map(f =>
+      '<div class="reason ' + f.severity + '"><div class="top"><span class="pill ' + f.severity + '">' + f.severity + '</span>' +
+      '<span class="pen">' + f.penalty + ' points / ' + esc(f.rule) + '</span></div>' +
+      '<div class="ti">' + esc(f.title) + '</div><div class="why">' + esc(f.why) + '</div>' +
+      (f.q ? '<div class="quote">' + (f.ln ? '<span class="ln">line ' + f.ln + ':</span> ' : '') + esc(f.q) + '</div>' : '') +
+      '<div class="fix"><b>Smallest fix:</b> ' + esc(f.fix) + '</div></div>').join('') ||
+      '<p class="sub">No rule fired. That is rare and it means the posting and the resume agree.</p>');
+}
+
+document.getElementById('run').addEventListener('click', () => {
+  const jd = document.getElementById('jd').value.trim();
+  const cv = document.getElementById('resume').value.trim();
+  if (!jd || !cv) { document.getElementById('out').innerHTML = '<p class="sub" style="margin-top:20px">Paste both a posting and a resume first.</p>'; return; }
+  render(analyze(jd, cv));
+});
+
+document.getElementById('example').addEventListener('click', () => {
+  document.getElementById('jd').value = document.getElementById('ex-jd').textContent.trim();
+  document.getElementById('resume').value = document.getElementById('ex-cv').textContent.trim();
+  render(analyze(document.getElementById('jd').value, document.getElementById('resume').value));
+});
+</script>
+<script id="ex-jd" type="text/template">
+Senior AI Engineer - Agentic AI
+
+Requirements:
+- 6+ years of experience building backend systems in production
+- Strong Python and FastAPI
+- Experience with Kubernetes and Terraform in production
+- Hands-on with RAG and vector databases
+- Bachelor's degree in computer science or equivalent
+
+Nice to have:
+- LangGraph
+- Experience with voice agents
+
+On-site in Pune, hybrid three days a week.
+</script>
+<script id="ex-cv" type="text/template">
+Test Person
+Bengaluru, India
+
+SUMMARY
+Backend and voice engineer with 3 years in production Python. Builds agent systems with tool calling,
+retrieval and evaluation around them.
+- Cut knowledge base turn latency from 2.13s to 0.87s.
+- Ran a multilingual tool-calling evaluation across six models on 212 turns.
+- Cut infrastructure spend from over $300 a month to $42.
+- Load tested 200 concurrent calls at p95 1.5 seconds.
+
+SKILLS
+Python, FastAPI, LangChain, LangGraph, RAG, pgvector, Postgres, Redis, Docker, AWS, CI/CD, pytest,
+WebRTC, ASR, TTS, voice agents, LLM evaluation.
+
+EDUCATION
+B.Tech, Computer Science, 2024
+</script>
+</body>
+</html>

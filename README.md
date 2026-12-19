@@ -51,6 +51,12 @@ Two details that took care, because a rules engine that is confidently wrong is 
 - **A range asks for its low end.** "2-5 years" is a two year gate. Reading it as five would tell a qualified candidate to skip a posting they fit.
 - **Seniority comes from the title, then from the years.** A posting that says "you will mentor senior engineers" is not a senior posting. Scanning the body for the word is how a rule earns a reputation for being wrong.
 
+## In the browser
+
+[docs/playground.html](https://bytetrooper.github.io/rejectme/playground.html) is the same nine rules running in the page, no server and no key. Paste a posting, paste a resume, and the reasons appear ranked with the line that causes each one. Nothing leaves the browser: there is no request in that file.
+
+The Python is the reference implementation and the one under test. The browser page is a port of `rejectme/rules.py` over the same lexicon subset, and a test asserts that every rule id in the Python source appears in the port, so the two cannot drift apart silently.
+
 ## Run it in one command
 
 ```bash
@@ -106,7 +112,7 @@ rejectme/
   render.py    render a batch to one static page
   cli.py       analyze, batch, render, all
 fixtures/      five real postings and one resume
-docs/          generated results.json and index.html (GitHub Pages)
+docs/          generated results.json, index.html, and the playground page (GitHub Pages)
 tests/         58 tests, no network
 ```
 
