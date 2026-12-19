@@ -10,11 +10,16 @@ class TestPlayground(unittest.TestCase):
     def setUp(self):
         self.html = open(PAGE, encoding="utf-8").read()
 
-    def test_page_exists_and_is_self_contained(self):
+    def test_page_exists_and_loads_nothing_remote(self):
         self.assertGreater(len(self.html), 8000)
         self.assertNotRegex(self.html, r'<script[^>]+src="http')
-        self.assertNotIn("fetch(", self.html)
         self.assertNotIn("XMLHttpRequest", self.html)
+
+    def test_the_only_request_is_the_optional_hirist_call(self):
+        # The rules must not call anything. The one fetch in the file is the MCP panel,
+        # which only fires on a click and is documented in the copy.
+        self.assertEqual(self.html.count("fetch("), 1)
+        self.assertIn("hiristTechground/mcp", self.html)
 
     def test_covers_the_same_rules_as_python(self):
         from rejectme.rules import RULES

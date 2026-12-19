@@ -85,6 +85,12 @@ def cmd_render(args):
     return 0
 
 
+def cmd_mcp_proxy(args):
+    from .mcp_proxy import serve
+    serve(port=args.port, mcp_url=args.url)
+    return 0
+
+
 def cmd_all(args):
     args.dir = args.dir or "fixtures/jds"
     args.resume = args.resume or "fixtures/resume.txt"
@@ -122,6 +128,11 @@ def build_parser():
     r.add_argument("--results", required=True)
     r.add_argument("--out", required=True)
     r.set_defaults(func=cmd_render)
+
+    px = sub.add_parser("mcp-proxy", help="serve the playground locally and proxy /mcp to hirist")
+    px.add_argument("--port", type=int, default=8766)
+    px.add_argument("--url")
+    px.set_defaults(func=cmd_mcp_proxy)
 
     al = sub.add_parser("all", help="batch then render")
     al.add_argument("--dir")
