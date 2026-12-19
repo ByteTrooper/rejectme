@@ -25,7 +25,7 @@ CARD = """
       </div>
       <div class="right">
         <div class="title">{title}</div>
-        <div class="co">{company} / {cities} / {low} to {high} LPA</div>
+        <div class="co">{company} / {low} to {high} LPA</div>
         <div class="line"><b>{applied:,}</b> applied, <b>{opened:,}</b> were opened, <b>{short:,}</b> shortlisted, <b>{untouched:,}</b> never touched.</div>
         <div class="why">Top reason on this resume: {reason}</div>
       </div>
@@ -40,7 +40,7 @@ def main():
         cls = "good" if j["score"] >= 80 else "mid" if j["score"] >= 60 else "bad"
         cards.append(CARD.format(
             cls=cls, score=j["score"], band=esc(j["band"]), title=esc(j["title"]),
-            company=esc(j["company"]), cities=esc(j["cities"]),
+            company=esc(j["company"]),
             low=esc(j["band_lpa"][0]), high=esc(j["band_lpa"][1]),
             applied=j["applied"], opened=j["opened"], short=j["shortlisted"],
             untouched=j["untouched"], reason=esc(j["top_reason"]),
