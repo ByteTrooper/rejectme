@@ -101,7 +101,7 @@ const bandClass = s => s >= 80 ? 'ok' : (s >= 60 ? 'mid' : 'bad');
 const jobsEl = document.getElementById('jobs');
 jobsEl.innerHTML = R.jobs.map((j, i) =>
   '<button class="job" data-i="' + i + '" aria-pressed="' + (i === 0) + '">' +
-  '<span><span class="co">' + esc(j.company) + '</span><br><span class="ti">' + esc(j.title) + '</span></span>' +
+  '<span><span class="co">' + esc(j.jd.company) + '</span><br><span class="ti">' + esc(j.jd.title) + '</span></span>' +
   '<span class="sc ' + bandClass(j.score) + '">' + j.score + '</span>' +
   '<span class="bd ' + bandClass(j.score) + '">' + esc(j.band) + '</span></button>').join('');
 
@@ -125,7 +125,7 @@ function detail(j) {
 
   document.getElementById('detail').innerHTML =
     '<div class="panel"><div class="head"><div>' +
-      '<h3>' + esc(j.company) + '</h3>' +
+      '<h3>' + esc(j.jd.company) + '</h3>' +
       '<div style="font-size:19px;font-weight:600">' + esc(j.jd.title) + '</div>' +
       '<div class="sub" style="font-size:13px;margin-top:6px"><a href="' + esc(j.jd.url) + '" target="_blank" rel="noopener">the posting</a></div>' +
       '</div><div style="text-align:right"><div class="big ' + bandClass(j.score) + '">' + j.score + '<small>/100</small></div>' +
